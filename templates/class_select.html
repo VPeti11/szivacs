@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Órarend lekérdezés</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Osztály órarend lekérdezés</h2>
+
+        <form action="/class" method="GET">
+
+            <input name="class" placeholder="Osztály (pl. 10A)" required>
+
+            <select name="week" required>
+                <option value="A">A hét</option>
+                <option value="B">B hét</option>
+            </select>
+
+            <button type="submit">Megnyitás</button>
+        </form>
+    </div>
+
+</div>
+
+<script src="/static/theme.js"></script>
+
+</body>
+</html>

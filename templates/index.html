@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Órarend rendszer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<div class="container">
+
+    <!-- 🔐 FELHASZNÁLÓ LÉTREHOZÁS (ÚJ) -->
+    <div class="card">
+        <h2>Felhasználó létrehozás</h2>
+
+        <form action="/create-user" method="POST">
+
+            <input name="username" placeholder="Felhasználónév" required>
+            <input name="password" type="password" placeholder="Jelszó" required>
+
+            <select name="role" required>
+                <option value="teacher">Tanár</option>
+                <option value="user">Diák / alap user</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">Létrehozás</button>
+        </form>
+    </div>
+
+    <!-- 🧠 ÓRA HOZZÁADÁS -->
+    <div class="card">
+        <h1>Óra hozzáadása</h1>
+
+        <form action="/add" method="POST">
+
+            <input name="class" placeholder="Osztály" required>
+            <input name="teacher" placeholder="Tanár" required>
+            <input name="subject" placeholder="Tantárgy" required>
+            <input name="room" placeholder="Terem" required>
+
+            <select name="day" required>
+                <option value="">Nap</option>
+                <option value="Hétfő">Hétfő</option>
+                <option value="Kedd">Kedd</option>
+                <option value="Szerda">Szerda</option>
+                <option value="Csütörtök">Csütörtök</option>
+                <option value="Péntek">Péntek</option>
+            </select>
+
+            <input name="period" type="number" min="1" max="12" placeholder="Óra" required>
+
+            <select name="week" required>
+                <option value="A">A hét</option>
+                <option value="B">B hét</option>
+            </select>
+
+            <button type="submit">Óra mentése</button>
+        </form>
+    </div>
+
+    <!-- 🗑 MENÜ -->
+    <div style="margin-bottom:20px;">
+        <a href="/manage">
+            <button>🗑 Órarend kezelő</button>
+        </a>
+    </div>
+
+    <!-- 👨‍🎓 DIÁK KEZELÉS -->
+    <div class="card">
+        <h2>Diák kezelés</h2>
+
+        <form action="/add-student" method="POST">
+            <input name="name" placeholder="Diák neve" required>
+            <input name="class" placeholder="Osztály" required>
+            <button>Diák hozzáadása</button>
+        </form>
+
+        <form action="/students" method="GET">
+            <input name="class" placeholder="Osztály megtekintése" required>
+            <button type="submit">Diák lista</button>
+        </form>
+    </div>
+
+    <!-- 📒 NAPLÓ -->
+    <div class="card">
+        <h2>Napló (jelenlét / hiányzás)</h2>
+
+        <form action="/attendance">
+            <input name="class" placeholder="Osztály" required>
+            <button>Napló megnyitása</button>
+        </form>
+    </div>
+
+    <!-- 🔍 LEKÉRDEZÉS -->
+    <div class="card">
+        <h2>Órarend lekérdezés</h2>
+
+        <form action="/class">
+            <input name="class" placeholder="Osztály" required>
+
+            <select name="week">
+                <option value="A">A hét</option>
+                <option value="B">B hét</option>
+            </select>
+
+            <button>Osztály órarend</button>
+        </form>
+
+        <form action="/teacher">
+            <input name="teacher" placeholder="Tanár" required>
+
+            <select name="week">
+                <option value="A">A hét</option>
+                <option value="B">B hét</option>
+            </select>
+
+            <button>Tanár órarend</button>
+        </form>
+    </div>
+
+</div>
+
+<script src="/static/theme.js"></script>
+
+</body>
+</html>

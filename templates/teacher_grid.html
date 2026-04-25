@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tanár órarend</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .timetable {
+            display: grid;
+            grid-template-columns: 80px repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        .cell {
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            min-height: 70px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: #2f80ed;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .period {
+            background: #e9eef6;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .subject { font-weight: bold; }
+        .class { font-size: 12px; color: #2f80ed; }
+        .room { font-size: 12px; color: #666; }
+    </style>
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+<a href="/" class="back-btn">← Vissza</a>
+
+<div class="container">
+    <div class="card">
+        <h1>Tanár: {{.Teacher}}</h1>
+
+        <div class="timetable">
+
+            <div></div>
+            {{range .Days}}
+                <div class="cell header">{{.}}</div>
+            {{end}}
+
+            {{range $p := seq 1 .MaxPeriods}}
+
+                <div class="cell period">{{$p}}. óra</div>
+
+                {{range $.Days}}
+                    {{ $lesson := index (index $.Grid $p) . }}
+
+                    <div class="cell">
+                        {{with $lesson}}
+                            <div class="subject">{{.Subject}}</div>
+                            <div class="class">{{.Class}}</div>
+                            <div class="room">{{.Room}}</div>
+                        {{end}}
+                    </div>
+
+                {{end}}
+
+            {{end}}
+
+        </div>
+    </div>
+</div>
+
+
+
+<script src="/static/theme.js"></script>
+<button class="export-btn" onclick="window.location='/export-teacher?teacher={{.Teacher}}&week={{.Week}}'">
+    Exportálás CSV-be
+</button>
+
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+/* =========================
+   BASE (LIGHT MODE)
+========================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #2c3e50;
+    transition: background 0.3s, color 0.3s;
+}
+
+h1, h2 {
+    color: #2c3e50;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   INPUT + BUTTON
+========================= */
+
+input {
+    padding: 10px;
+    margin: 5px 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background-color: #2f80ed;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #1c60c7;
+}
+
+/* =========================
+   TABLE (ha használod)
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background-color: #2f80ed;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* =========================
+   GRID (órarend)
+========================= */
+
+.timetable {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    gap: 5px;
+}
+
+.cell {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    min-height: 70px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.header {
+    background: #2f80ed;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.period {
+    background: #e9eef6;
+    font-weight: bold;
+    text-align: center;
+}
+
+.subject {
+    font-weight: bold;
+}
+
+.class {
+    font-size: 13px;
+    color: #2f80ed;
+    font-weight: bold;
+}
+
+.teacher, .meta {
+    font-size: 12px;
+    color: #666;
+}
+
+/* =========================
+   DARK MODE (KRÉTA STYLE)
+========================= */
+
+body.dark {
+    background-color: #1e1e2f;
+    color: #e4e6eb;
+}
+
+body.dark h1,
+body.dark h2 {
+    color: #e4e6eb;
+}
+
+body.dark .card {
+    background: #2a2a3d;
+    color: white;
+}
+
+body.dark .cell {
+    background: #2a2a3d;
+    color: white;
+}
+
+body.dark .header {
+    background: #444 !important;
+}
+
+body.dark .period {
+    background: #333 !important;
+    color: white;
+}
+
+/* input dark */
+body.dark input {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* button dark */
+body.dark button {
+    background-color: #2f80ed;
+}
+
+body.dark button:hover {
+    background-color: #1c60c7;
+}
+
+/* table dark */
+body.dark table {
+    color: white;
+}
+
+body.dark td {
+    border-bottom: 1px solid #444;
+}
+
+body.dark tr:hover {
+    background-color: #333;
+}
+
+/* SELECT egységesítés */
+select {
+    padding: 10px;
+    margin: 5px 0;
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    background-color: white;
+    color: #2c3e50;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* hover */
+select:hover {
+    border-color: #2f80ed;
+}
+
+/* focus */
+select:focus {
+    outline: none;
+    border-color: #2f80ed;
+    box-shadow: 0 0 0 2px rgba(47,128,237,0.2);
+}
+
+body.dark select {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* ========================= */
+/* DARK MODE FIX (NAPLÓ)     */
+/* ========================= */
+
+body.dark .student {
+    background: #2a2a3d;
+    color: #e4e6eb;
+}
+
+body.dark .icons button {
+    color: white;
+}
+
+body.dark .card {
+    background: #2a2a3d;
+    color: #e4e6eb;
+}
+
+body.dark input,
+body.dark select {
+    background: #2f2f45;
+    color: white;
+    border: 1px solid #555;
+}
+
+.back-btn {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: #4a6cf7;
+    color: white;
+    font-weight: bold;
+    z-index: 9999;
+    transition: 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover {
+    background: #3a57d6;
+    transform: scale(1.05);
+}
+
+/* DARK MODE */
+body.dark .back-btn {
+    background: #6b7cff;
+    color: #fff;
+}
+
+    .export-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #2f80ed;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: 0.2s;
+    }
+
+    .export-btn:hover {
+        background: #1b5fc1;
+    }
+
+    /* DARK MODE támogatás */
+    body.dark .export-btn {
+        background: #444;
+        color: #fff;
+    }
+
+    body.dark .export-btn:hover {
+        background: #666;
+    }
+
+    .export-btn {
+    z-index: 99999;
+}

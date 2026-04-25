@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Órarend kezelő</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+<a href="/" class="back-btn">← Vissza</a>
+
+<div class="container">
+    <div class="card">
+        <h1>Órarend kezelő</h1>
+
+        <table>
+            <tr>
+                <th>Osztály</th>
+                <th>Tanár</th>
+                <th>Tantárgy</th>
+                <th>Nap</th>
+                <th>Óra</th>
+                <th>Hét</th>
+                <th>Művelet</th>
+            </tr>
+
+            {{range .Lessons}}
+            <tr>
+                <td>{{.Class}}</td>
+                <td>{{.Teacher}}</td>
+                <td>{{.Subject}}</td>
+                <td>{{.Day}}</td>
+                <td>{{.Period}}</td>
+                <td>{{.Week}}</td>
+                <td>
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button style="background:red;">Törlés</button>
+                    </form>
+                </td>
+            </tr>
+            {{end}}
+
+        </table>
+    </div>
+</div>
+
+<script src="/static/theme.js"></script>
+
+</body>
+</html>

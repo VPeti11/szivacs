@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diákok</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+<a href="/" class="back-btn">← Vissza</a>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Diákok</h1>
+
+        <form action="/add-student" method="POST">
+            <input name="name" placeholder="Név" required>
+            <input name="class" placeholder="Osztály" required>
+            <button>Hozzáadás</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Név</th>
+                <th>Osztály</th>
+            </tr>
+
+            {{range .}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Class}}</td>
+            </tr>
+            {{end}}
+        </table>
+    </div>
+
+</div>
+
+<script src="/static/theme.js"></script>
+
+</body>
+</html>
